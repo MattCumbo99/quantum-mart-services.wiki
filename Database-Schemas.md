@@ -79,6 +79,7 @@ Quantum Mart utilizes PostgreSQL for its database. The schema for each table is 
     - moderator
     - admin
     - superadmin
+- Username is unique.
 - Username abides by this Regular Expression: `^[A-Za-z0-9_-]+$`
     - Contains either capital or lowercase letters.
     - Contains numbers.
