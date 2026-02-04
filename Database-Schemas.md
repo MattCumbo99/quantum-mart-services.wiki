@@ -6,6 +6,9 @@ Quantum Mart utilizes PostgreSQL for its database. The schema for each table is 
 - Listings will never get hard-deleted. This is to preserve financial records.
 
 ### 📄 Table Schema
+<details>
+<summary><b>Show Schema</b></summary>
+
 | Column Name | Datatype | Nullable | Default | Description |
 | ----------- | -------- | -------- | ------- | ----------- |
 | seller_id | FK `UUID` | No | | User ID of user selling the item. |
@@ -16,6 +19,7 @@ Quantum Mart utilizes PostgreSQL for its database. The schema for each table is 
 | created_at | `TIMESTAMP` | No | `now()` | When the listing was created. |
 | updated_at | `TIMESTAMP` | No | `now()` | When the listing was last updated. |
 | id | PK `UUID` | No | `gen_random_uuid()` | Unique ID for the listing. |
+</details>
 
 ### 🔒 Constraints
 - Price must be non-negative.
@@ -26,6 +30,9 @@ Quantum Mart utilizes PostgreSQL for its database. The schema for each table is 
 - Holds information for every individual item bought in an order.
 
 ### 📄 Table Schema
+<details>
+<summary><b>Show Schema</b></summary>
+
 | Column Name | Datatype | Nullable | Default | Description |
 | ----------- | -------- | -------- | ------- | ----------- |
 | order_item_id | PK `UUID` | No | `gen_random_uuid()` | Identifier for the order item. |
@@ -34,6 +41,7 @@ Quantum Mart utilizes PostgreSQL for its database. The schema for each table is 
 | seller_id | FK `UUID` | No | | User ID of the original seller. |
 | quantity | `INT` | No | | Amount of this item in the order. |
 | price_each | `NUMERIC(10,2)` | No | | Total price paid on this order item. |
+</details>
 
 ### 🔒 Constraints
 - price_each must be a positive number.
@@ -44,6 +52,9 @@ Quantum Mart utilizes PostgreSQL for its database. The schema for each table is 
 - Represents a group of purchased items made by a user.
 
 ### 📄 Table Schema
+<details>
+<summary><b>Show Schema</b></summary>
+
 | Column Name | Datatype | Nullable | Default | Description |
 | ----------- | -------- | -------- | ------- | ----------- |
 | buyer_id | FK `UUID` | No | | User ID of the user who made the order. |
@@ -51,6 +62,7 @@ Quantum Mart utilizes PostgreSQL for its database. The schema for each table is 
 | status | `VARCHAR(50)` | No | pending | Status of the order. |
 | total_paid | `NUMERIC(10,2)` | No | | How much the buyer paid in total. |
 | created_at | `TIMESTAMP` | No | `now()` | When the order was made. |
+</details>
 
 ### 🔒 Constraints
 - Status must be one of the following:
@@ -63,6 +75,9 @@ Quantum Mart utilizes PostgreSQL for its database. The schema for each table is 
 - Holds information on registered users.
 
 ### 📄 Table Schema
+<details>
+<summary><b>Show Schema</b></summary>
+
 | Column Name | Datatype | Nullable | Default | Description |
 | ----------- | -------- | -------- | ------- | ----------- |
 | username | `VARCHAR(50)` | No | | Text identifier for the user. |
@@ -72,6 +87,7 @@ Quantum Mart utilizes PostgreSQL for its database. The schema for each table is 
 | coin_balance | `NUMERIC(12,2)` | No | 0.00 | Amount of currency this user has. |
 | role | `VARCHAR(50)` | No | user | Level of privilege this user has. |
 | created_at | `TIMESTAMP` | No | `now()` | When this user was created. |
+</details>
 
 ### 🔒 Constraints
 - User role is one of the following:
