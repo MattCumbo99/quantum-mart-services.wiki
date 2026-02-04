@@ -81,6 +81,6 @@ Quantum Mart utilizes PostgreSQL for its database. The schema for each table is 
     - superadmin
 - Username is unique.
 - Username abides by this Regular Expression: `^[A-Za-z0-9_-]+$`
-    - Contains either capital or lowercase letters.
-    - Contains numbers.
-    - Contains dashes or underscores.
+    - Allows either capital or lowercase letters.
+    - Allows numbers.
+    - Allows dashes or underscores.
