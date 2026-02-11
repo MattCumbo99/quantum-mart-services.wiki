@@ -1,5 +1,25 @@
 Quantum Mart utilizes PostgreSQL for its database. The schema for each table is listed here.
 
+# cart_items
+### 🔧 Purpose
+- Stores items users have added to their carts.
+
+### 📄 Table Schema
+<details>
+<summary>Show Schema</summary>
+
+| Column Name | Datatype | Nullable | Default | Description |
+| ----------- | -------- | -------- | ------- | ----------- |
+| user_id | FK `UUID` | No | | The ID of the user this cart item belongs to. |
+| listing_id | FK `UUID` | No | | The ID of the listing this cart item is for. |
+| quantity | `INT` | No | 1 | Amount of this item which is in the cart. |
+| cart_item_id | PK `UUID` | No | `gen_random_uuid()` | Unique identifier for this cart item. |
+</details>
+
+### 🔒 Constraints
+- Quantity must be above 0.
+- Cart items will get deleted if the listing or user is deleted.
+
 # item_listings
 ### 🔧 Purpose
 - Stores information related to items presently being sold by users.
