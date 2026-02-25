@@ -60,12 +60,20 @@ Quantum Mart utilizes PostgreSQL for its database. The schema for each table is 
 | listing_id | FK `UUID` | No | | ID of the listing this item originates from. |
 | seller_id | FK `UUID` | No | | User ID of the original seller. |
 | quantity | `INT` | No | | Amount of this item in the order. |
-| price_each | `NUMERIC(10,2)` | No | | Total price paid on this order item. |
+| price_each | `NUMERIC(10,2)` | No | | The original price this item was bought at. |
+| status | `VARCHAR(50)` | No | PAID_PENDING_SHIPMENT | The status on the item. |
+| paid_at | `TIMESTAMP` | No | `now()` | When the payment was made for the item. |
 </details>
 
 ### 🔒 Constraints
 - price_each must be a positive number.
 - Quantity must be greater than 0.
+- Status must be one of the following:
+    - PAID_PENDING_SHIPMENT
+    - SHIPPED
+    - COMPLETED
+    - CANCELLED
+    - REFUNDED
 
 # orders
 ### 🔧 Purpose
@@ -82,6 +90,14 @@ Quantum Mart utilizes PostgreSQL for its database. The schema for each table is 
 | status | `VARCHAR(50)` | No | pending | Status of the order. |
 | total_paid | `NUMERIC(10,2)` | No | | How much the buyer paid in total. |
 | created_at | `TIMESTAMP` | No | `now()` | When the order was made. |
+| shipping_firstname | `VARCHAR(100)` | No | | First Name of the buyer. |
+| shipping_lastname | `VARCHAR(100)` | No | | Last Name of the buyer. |
+| shipping_address1 | `VARCHAR(150)` | No | | Shipping address details: Street, number, etc. |
+| shipping_address2 | `VARCHAR(50)` | Yes | `null` | Second part of the address, such as Apt 2. |
+| shipping_city | `VARCHAR(100)` | No | | City to ship the items to. |
+| shipping_state | `VARCHAR(50)` | No | | U.S. State to ship the items to. |
+| shipping_zip | `VARCHAR(10)` | No | | ZIP code of the shipment. |
+| shipping_phone | `VARCHAR(20)` | No | | Phone number associated with the order. |
 </details>
 
 ### 🔒 Constraints
