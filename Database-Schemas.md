@@ -120,7 +120,7 @@ Quantum Mart utilizes PostgreSQL for its database. The schema for each table is 
 | password_hash | `VARCHAR(255)` | No | | The user's hashed password. |
 | email | `VARCHAR(255)` | Yes | | Email associated with this user. |
 | id | PK `UUID` | No | `gen_random_uuid()` | Primary identifier for this user. |
-| coin_balance | `NUMERIC(12,2)` | No | 0.00 | Amount of currency this user has. |
+| coin_balance | `NUMERIC(12,2)` | No | 1000.00 | Amount of currency this user has. |
 | role | `VARCHAR(50)` | No | user | Level of privilege this user has. |
 | created_at | `TIMESTAMP` | No | `now()` | When this user was created. |
 </details>
