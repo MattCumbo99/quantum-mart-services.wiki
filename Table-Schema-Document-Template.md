@@ -1,4 +1,3 @@
-# Sample Table Documentation Format
 When a new table is created and used, it should be documented in the repository. This is the template that should be used and followed:
 ```md
 # Sample Table
