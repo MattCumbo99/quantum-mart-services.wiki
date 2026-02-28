@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> 02/28/2026 - This page will soon be removed. Documentation for database tables will be provided at a repository level.
+
 Quantum Mart utilizes PostgreSQL for its database. The schema for each table is listed here.
 
 # cart_items
