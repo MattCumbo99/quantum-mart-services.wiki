@@ -31,6 +31,12 @@ For documenting different types of API calls, pick and choose from the following
 | ----------------- | ------ | ----------------------- |
 | `exampleVariable` | string | (Optional description.) |
 
+### Authorization
+(Describe the authorization rules requests must abide by or specify "None.")
+
+### Error handling
+(List expected errors the method might throw with their codes.)
+
 ````
 
 ## POST template
@@ -50,6 +56,12 @@ For documenting different types of API calls, pick and choose from the following
 | -------- | ------ | -------- | ----------------------- |
 | `field1` | string | Yes/No   | (Optional description.) |
 
+### Authorization
+(Describe the authorization rules requests must abide by or specify "None.")
+
+### Error handling
+(List expected errors the method might throw with their codes.)
+
 ````
 
 ## PATCH template
@@ -64,6 +76,17 @@ For documenting different types of API calls, pick and choose from the following
 | ----------------- | ------ | ----------------------- |
 | `exampleVariable` | string | (Optional description.) |
 
+### Request body (if empty, specify empty instead of the table.)
+| Field    | Type   | Required | Description             |
+| -------- | ------ | -------- | ----------------------- |
+| `field1` | string | Yes/No   | (Optional description.) |
+
+### Authorization
+(Describe the authorization rules requests must abide by or specify "None.")
+
+### Error handling
+(List expected errors the method might throw with their codes.)
+
 ````
 
 ## DELETE template
@@ -77,5 +100,11 @@ For documenting different types of API calls, pick and choose from the following
 | Parameter         | Type   | Description             |
 | ----------------- | ------ | ----------------------- |
 | `exampleVariable` | string | (Optional description.) |
+
+### Authorization
+(Describe the authorization rules requests must abide by or specify "None.")
+
+### Error handling
+(List expected errors the method might throw with their codes.)
 
 ````
