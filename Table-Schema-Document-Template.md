@@ -2,7 +2,6 @@ When a new table is created and used, it should be documented in the repository.
 ```md
 # Sample Table
 
-----
 ## Table of Contents
 - [Schema](#Schema)
 - [Purpose](#purpose)
